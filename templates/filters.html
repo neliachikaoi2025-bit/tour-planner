@@ -1,0 +1,2 @@
+<div class="col-md"><label class="form-label">Область<select name="region" class="form-select"><option value="">Усі</option>{% for r in regions %}<option value="{{r.id}}" {% if q.region == r.id|stringformat:"s" %}selected{% endif %}>{{r}}</option>{% endfor %}</select></label></div>
+<div class="col-md"><label class="form-label">Категорія<select name="category" class="form-select"><option value="">Будь-яка</option>{% for c in categories %}<option value="{{c.id}}" {% if q.category == c.id|stringformat:"s" %}selected{% endif %}>{{c}}</option>{% endfor %}</select></label></div>

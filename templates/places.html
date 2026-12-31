@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h1>Куди поїхати</h1>
+<form class="row g-2 align-items-end"><div class="col-md"><label class="form-label">Назва<input name="text" value="{{q.text}}" class="form-control"></label></div>{% include "filters.html" %}<div class="col-auto mb-2"><button class="btn btn-primary">Знайти</button></div></form>
+<div id="map" class="my-3"></div><ul class="list-group">{% for p in places %}<li class="list-group-item"><strong>{{p.name}}</strong><br>{{p.region}}, {{p.category}}, вхід {{p.price}} грн</li>{% empty %}<li class="list-group-item">Нічого не знайдено. Змініть фільтри.</li>{% endfor %}</ul>{% endblock %}
