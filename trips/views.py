@@ -51,3 +51,18 @@ def register(request):
     if form.is_valid():
         login(request, form.save()); return redirect("places")
     return render(request, "registration/form.html", {"form": form, "title": "Реєстрація"})
+from django.shortcuts import get_object_or_404
+from .planner import distance
+
+@login_required
+def report(request, pk):
+    trip = get_object_or_404(Trip, pk=pk, user=request.user)
+    rows, prev, km, cost = [], None, 0, 0
+    for stop in trip.stops.select_related("place__region"):
+        leg = distance(prev, stop.place) if prev else 0
+        km += leg
+        cost += stop.place.price
+        rows.append({"stop": stop, "leg": round(leg)})
+        prev = stop.place
+    return render(request, "report.html",
+                  {"trip": trip, "rows": rows, "km": round(km), "cost": cost})
