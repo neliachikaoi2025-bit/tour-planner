@@ -66,3 +66,9 @@ def report(request, pk):
         prev = stop.place
     return render(request, "report.html",
                   {"trip": trip, "rows": rows, "km": round(km), "cost": cost})
+@login_required
+def delete_trip(request, pk):
+    trip = get_object_or_404(Trip, pk=pk, user=request.user)
+    if request.method == "POST":
+        trip.delete()
+    return redirect("saved")
