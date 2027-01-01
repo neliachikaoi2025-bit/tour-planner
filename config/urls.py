@@ -10,4 +10,5 @@ urlpatterns = [
     path("trips/", views.saved, name="saved"),
     path("trips/<int:pk>/", views.report, name="report"),
     path("trips/<int:pk>/delete/", views.delete_trip, name="delete_trip"),
+    path("places/<int:pk>/", views.place_detail, name="place"),
 ]

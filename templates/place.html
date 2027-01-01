@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ place.name }}</h1>
+<p>{{ place.region }}, {{ place.category }}. Квиток: {{ place.price }} грн. Візит: {{ place.hours }} год.</p>
+{% if place.photo %}
+  <img src="{{ place.photo }}" alt="{{ place.name }}" class="img-fluid rounded">
+  <p class="small">{{ place.photo_author }}</p>
+{% endif %}
+<p>{{ place.description|default:"Опис ще не додано."|linebreaksbr }}</p>
+<div id="map"></div>
+{% endblock %}

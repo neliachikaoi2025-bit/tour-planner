@@ -72,3 +72,6 @@ def delete_trip(request, pk):
     if request.method == "POST":
         trip.delete()
     return redirect("saved")
+def place_detail(request, pk):
+    place = get_object_or_404(Place, pk=pk, region__restricted=False)
+    return render(request, "place.html", {"place": place, "markers": markers([place])})
